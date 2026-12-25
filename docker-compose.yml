@@ -1,0 +1,16 @@
+services:
+  watch-party:
+    build: .
+    image: plex-watch-party:latest
+    container_name: plex-watch-party
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      # URL of your Plex Media Server, reachable from this container.
+      PLEX_URL: "${PLEX_URL}"
+      # Your Plex token. Find it with the steps in README.md.
+      PLEX_TOKEN: "${PLEX_TOKEN}"
+      # Optional tuning. Lower these if the Plex server is slow with 4 streams.
+      MAX_VIDEO_BITRATE: "${MAX_VIDEO_BITRATE:-12000}"
+      VIDEO_RESOLUTION: "${VIDEO_RESOLUTION:-1920x1080}"
