@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plex Watch Party</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Plex Watch Party</h1>
+    <span id="status" class="pill">Checking Plex…</span>
+  </header>
+
+  <main class="landing">
+    <section class="card join-card">
+      <h2>Join a room</h2>
+      <p class="muted">Enter the 4-character code shown on the other headset.</p>
+      <label>Your name
+        <input id="join-name" maxlength="24" placeholder="e.g. Alex" autocomplete="off">
+      </label>
+      <label>Room code
+        <input id="join-code" class="code-input" maxlength="4" placeholder="ABCD" autocomplete="off" spellcheck="false">
+      </label>
+      <button id="join-btn" class="btn primary big">Join</button>
+      <p id="join-error" class="error" hidden></p>
+    </section>
+
+    <section class="card browse-card">
+      <div class="browse-head">
+        <div>
+          <h2>Start a watch party</h2>
+          <p class="muted">Pick a movie or episode. A room code is created for you.</p>
+        </div>
+        <div class="browse-controls">
+          <label>Your name
+            <input id="host-name" maxlength="24" placeholder="e.g. Sam" autocomplete="off">
+          </label>
+          <label>Library
+            <select id="library-select" hidden></select>
+          </label>
+        </div>
+      </div>
+      <p id="host-error" class="error" hidden></p>
+      <p id="browse-status" class="muted">Loading libraries…</p>
+      <div id="items" class="grid"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch Party</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="watch">
+  <div id="video-wrap">
+    <video id="video" playsinline preload="auto"></video>
+
+    <header class="watch-top">
+      <div class="watch-title">
+        <strong id="title">Loading…</strong>
+        <span id="room-code" class="code-badge" title="Room code">----</span>
+      </div>
+      <div id="members" class="members"></div>
+    </header>
+
+    <div id="controls" class="watch-controls">
+      <button id="play-btn" class="ctrl ctrl-big" title="Play / Pause">▶</button>
+      <button id="back-btn" class="ctrl" title="Back 10 seconds">-10s</button>
+      <input id="seek" class="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Seek">
+      <button id="fwd-btn" class="ctrl" title="Forward 10 seconds">+10s</button>
+      <span id="time" class="time">0:00 / 0:00</span>
+      <button id="full-btn" class="ctrl" title="Fullscreen">⛶</button>
+    </div>
+
+    <div id="conn" class="conn">Connecting…</div>
+
+    <div id="join-overlay" class="overlay">
+      <div class="panel">
+        <h2>Watch together</h2>
+        <p class="muted" id="join-hint">Enter your name. You can share the room code with your family after you join.</p>
+        <label>Your name
+          <input id="join-name" maxlength="24" placeholder="e.g. Alex" autocomplete="off">
+        </label>
+        <button id="join-btn" class="btn primary big">Join</button>
+        <p id="join-error" class="error" hidden></p>
+      </div>
+    </div>
+
+    <div id="start-overlay" class="overlay" hidden>
+      <div class="panel">
+        <h2>Tap to start</h2>
+        <p class="muted">The browser needs one tap before it can play video with sound.</p>
+        <button id="start-btn" class="btn primary big">▶ Start</button>
+      </div>
+    </div>
+
+    <div id="error-overlay" class="overlay" hidden>
+      <div class="panel">
+        <h2>Video problem</h2>
+        <p id="error-msg" class="muted"></p>
+        <div class="row-buttons">
+          <button id="retry-btn" class="btn primary">Try again</button>
+          <a class="btn" href="/">Back to library</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="ended-overlay" class="overlay" hidden>
+      <div class="panel">
+        <h2>The end</h2>
+        <p class="muted">Hope everyone enjoyed the movie.</p>
+        <div class="row-buttons">
+          <button id="replay-btn" class="btn primary">▶ Play from start</button>
+          <a class="btn" href="/">Back to library</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/vendor/hls.min.js"></script>
+  <script src="/watch.js"></script>
+</body>
+</html>
